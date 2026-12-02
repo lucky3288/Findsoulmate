@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Affinités – Trouvez votre âme sœur, une question à la fois</title>
+<meta name="description" content="Un test de 2 minutes pour découvrir votre profil relationnel et mesurer votre compatibilité avec quelqu'un.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF3F6; --ink:#2A1630; --muted:#7D6A86; --line:#E7D6DF;
+    --rose:#E0325A; --indigo:#4B3FA6; --card:#FFFFFF;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#1B0F20; --ink:#F6E9F0; --muted:#B39FBD; --line:#3A2642; --card:#251530; --rose:#FF5C80; --indigo:#8B7FF0; }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:17px;line-height:1.6}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  .wrap{max-width:720px;margin:0 auto;padding:0 22px}
+  h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+  a{color:var(--rose)}
+  :focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:6px}
+
+  header{padding:22px 0}
+  .brand{font-family:'Fraunces',serif;font-weight:600;font-size:22px;display:flex;align-items:center;gap:10px}
+  .brand svg{width:34px;height:20px}
+
+  /* Hero */
+  .hero{padding:24px 0 48px}
+  .venn{width:100%;max-width:420px;height:auto;display:block;margin:0 0 28px -6px}
+  .venn circle{mix-blend-mode:multiply;transition:transform 1.1s cubic-bezier(.3,.8,.3,1)}
+  @media (prefers-color-scheme: dark){ .venn circle{mix-blend-mode:screen} }
+  h1{font-size:clamp(38px,8vw,60px);letter-spacing:-.02em;max-width:14ch}
+  .lead{font-size:19px;color:var(--muted);max-width:46ch;margin:20px 0 30px}
+  .btn{font:inherit;font-weight:700;border:0;cursor:pointer;background:var(--rose);color:#fff;padding:15px 26px;border-radius:999px;font-size:17px;transition:transform .15s, filter .15s}
+  .btn:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .btn.small{padding:10px 18px;font-size:15px}
+
+  /* Banner */
+  .banner{background:var(--card);border-left:5px solid var(--indigo);padding:14px 18px;border-radius:8px;margin:0 0 28px}
+  .banner[hidden]{display:none}
+
+  /* Quiz */
+  section.panel{padding:44px 0;border-top:1px solid var(--line)}
+  section[hidden]{display:none}
+  .progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:12px}
+  .progress i{display:block;height:100%;width:0;background:var(--rose);transition:width .4s}
+  .count{color:var(--muted);font-size:15px;margin:0 0 26px}
+  .statement{font-size:clamp(26px,5vw,36px);margin-bottom:28px;min-height:3.4em}
+  .choices{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+  .choice{width:100%;text-align:left;font:inherit;font-size:17px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:15px 18px;cursor:pointer;display:flex;gap:14px;align-items:center;transition:border-color .15s, transform .15s}
+  .choice:hover{border-color:var(--rose);transform:translateX(3px)}
+  .choice b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:14px;flex:none}
+  .back{margin-top:22px;background:none;border:0;color:var(--muted);font:inherit;cursor:pointer;text-decoration:underline;padding:6px 0}
+
+  /* Results */
+  .result h2{font-size:clamp(30px,6vw,44px);margin-bottom:10px}
+  .result .sub{color:var(--muted);margin:0 0 30px;max-width:52ch}
+  .dim{margin:0 0 26px}
+  .dim-head{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:8px;gap:10px}
+  .dim-title{font-weight:700;color:var(--ink);font-size:17px;margin-bottom:2px}
+  .track{position:relative;height:10px;border-radius:10px;background:linear-gradient(90deg,var(--indigo),var(--rose));opacity:.9}
+  .pin{position:absolute;top:50%;width:22px;height:22px;border-radius:50%;border:3px solid var(--bg);transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--ink)}
+  .pin.me{background:var(--ink)}
+  .pin.other{background:#fff;box-shadow:0 0 0 2px var(--ink)}
+  .dim p{margin:12px 0 0;font-size:16px}
+  .legend{display:flex;gap:18px;font-size:14px;color:var(--muted);margin:-8px 0 24px}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px;box-shadow:0 0 0 2px var(--ink)}
+  .legend .l-me::before{background:var(--ink)}
+  .legend .l-other::before{background:#fff}
+
+  .box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:34px}
+  .box h3{font-size:24px;margin-bottom:8px}
+  .box p{margin:0 0 16px;color:var(--muted)}
+  .code{font-family:'DM Sans',monospace;font-weight:700;font-size:26px;letter-spacing:.12em;margin:0 0 14px;color:var(--ink)}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  input[type=text]{font:inherit;font-size:20px;letter-spacing:.1em;padding:12px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);width:190px}
+  .err{color:var(--rose);font-weight:700;margin:10px 0 0!important}
+  .score{font-family:'Fraunces',serif;font-size:clamp(64px,16vw,104px);line-height:1;color:var(--rose);margin:6px 0}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+
+  footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:15px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap brand">
+    <svg viewBox="0 0 34 20" aria-hidden="true"><circle cx="11" cy="10" r="9" fill="#E0325A" fill-opacity=".85"/><circle cx="23" cy="10" r="9" fill="#4B3FA6" fill-opacity=".85"/></svg>
+    Affinités
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ACCUEIL -->
+  <section class="hero" id="home">
+    <svg class="venn" viewBox="0 0 340 170" role="img" aria-label="Deux cercles qui se rapprochent à mesure que vous répondez">
+      <circle id="vA" cx="110" cy="85" r="68" fill="#E0325A" fill-opacity=".85"/>
+      <circle id="vB" cx="230" cy="85" r="68" fill="#4B3FA6" fill-opacity=".85"/>
+    </svg>
+    <h1>Trouvez votre âme sœur, une question à la fois.</h1>
+    <p class="lead">Huit questions pour dessiner votre profil relationnel. Envoyez ensuite votre lien à quelqu'un et voyez à quel point vous êtes accordés.</p>
+    <div id="banner" class="banner" hidden>
+      <strong>Quelqu'un vous invite à comparer vos profils.</strong><br>
+      Faites le test : le résultat de votre compatibilité s'affichera à la fin.
+    </div>
+    <button class="btn" id="start">Commencer le test (2 min)</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="quiz" hidden aria-live="polite">
+    <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+    <p class="count" id="count"></p>
+    <h2 class="statement" id="statement"></h2>
+    <ul class="choices" id="choices"></ul>
+    <button class="back" id="back">Question précédente</button>
+  </section>
+
+  <!-- RESULTAT -->
+  <section class="panel result" id="result" hidden>
+    <p class="sub" style="margin-bottom:6px">Votre profil</p>
+    <h2 id="title"></h2>
+    <p class="sub" id="subtitle"></p>
+    <div id="dims"></div>
+
+    <div class="box">
+      <h3>Comparez-vous avec quelqu'un</h3>
+      <p>Votre code personnel : partagez-le, ou envoyez directement votre lien. Rien n'est envoyé sur un serveur : tout reste dans le navigateur.</p>
+      <div class="code" id="myCode"></div>
+      <div class="row" style="margin-bottom:22px">
+        <button class="btn small" id="copyLink">Copier mon lien</button>
+        <button class="btn small ghost" id="copyCode">Copier mon code</button>
+      </div>
+      <p style="margin-bottom:8px">Vous avez le code de l'autre personne ?</p>
+      <div class="row">
+        <input type="text" id="otherCode" inputmode="numeric" maxlength="9" placeholder="0000-0000" aria-label="Code de l'autre personne">
+        <button class="btn small" id="compare">Calculer la compatibilité</button>
+      </div>
+      <p class="err" id="err" hidden></p>
+    </div>
+
+    <div class="actions"><button class="btn ghost small" id="restart">Refaire le test</button></div>
+  </section>
+
+  <!-- COMPATIBILITE -->
+  <section class="panel result" id="match" hidden>
+    <p class="sub" style="margin-bottom:0">Votre compatibilité</p>
+    <div class="score" id="score"></div>
+    <h2 id="matchTitle"></h2>
+    <p class="sub" id="matchText" style="margin-top:10px"></p>
+    <div class="legend"><span class="l-me">Vous</span><span class="l-other">L'autre personne</span></div>
+    <div id="matchDims"></div>
+    <div class="actions">
+      <button class="btn small" id="backResult">Revoir mon profil</button>
+      <button class="btn ghost small" id="restart2">Refaire le test</button>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    Aucun test ne désigne une âme sœur : celui-ci donne un point de départ pour parler de ce qui compte. Pour rencontrer du monde, cherchez du côté de vos activités, de vos amis d'amis et des associations près de chez vous.
+  </div>
+</footer>
+
+<script>
+(function(){
+  const DIMS = [
+    {key:'energie', name:'Énergie', low:'Cocon', high:'Aventure', weight:0.8,
+      lowT:'Vous aimez les rythmes tranquilles, les habitudes et les soirées à la maison.',
+      midT:'Vous alternez volontiers entre sorties et moments au calme.',
+      highT:'Vous avez besoin de nouveauté, d\'imprévu et de bouger.'},
+    {key:'expression', name:'Expression', low:'Réservé·e', high:'Expressif·ve', weight:1.2,
+      lowT:'Vous gardez vos émotions pour vous et préférez les gestes aux grandes déclarations.',
+      midT:'Vous partagez vos émotions quand le moment s\'y prête.',
+      highT:'Vous dites ce que vous ressentez, même quand ce n\'est pas confortable.'},
+    {key:'proximite', name:'Proximité', low:'Indépendant·e', high:'Fusionnel·le', weight:1.2,
+      lowT:'Vous tenez à votre espace et à votre vie à vous, même en couple.',
+      midT:'Vous cherchez un équilibre entre temps à deux et temps pour vous.',
+      highT:'Vous êtes plus heureux·se quand vous partagez presque tout.'},
+    {key:'projet', name:'Projet de vie', low:'Au jour le jour', high:'Bâtisseur·se', weight:1.5,
+      lowT:'Vous préférez laisser la vie vous surprendre plutôt que de la planifier.',
+      midT:'Vous avez quelques grandes lignes, mais gardez de la souplesse.',
+      highT:'Vous savez où vous allez et un foyer stable compte beaucoup pour vous.'}
+  ];
+
+  const QUESTIONS = [
+    {d:0, t:'Mon week-end idéal : partir sans plan précis.'},
+    {d:1, t:'Je dis facilement ce que je ressens.'},
+    {d:2, t:'Je suis plus heureux·se quand on fait presque tout ensemble.'},
+    {d:3, t:'J\'ai une idée claire de la vie que je veux dans dix ans.'},
+    {d:0, t:'Je préfère improviser que planifier une sortie.'},
+    {d:1, t:'Je parle de mes émotions, même quand c\'est inconfortable.'},
+    {d:2, t:'J\'aime passer la plupart de mon temps libre avec mon partenaire.'},
+    {d:3, t:'Fonder un foyer stable est important pour moi.'}
+  ];
+
+  const CHOICES = ['Pas du tout d\'accord','Plutôt pas d\'accord','Neutre','Plutôt d\'accord','Tout à fait d\'accord'];
+
+  const TITLES = {
+    '11':['Le feu d\'artifice','Curieux·se et démonstratif·ve, vous mettez de la lumière partout où vous passez.'],
+    '10':['L\'explorateur discret','Vous aimez découvrir le monde, sans en faire tout un discours.'],
+    '01':['Le feu de cheminée','Chaleureux·se et à l\'aise avec vos émotions, vous créez des endroits où l\'on se sent bien.'],
+    '00':['Le refuge tranquille','Calme et fidèle, vous offrez une présence sur laquelle on peut compter.']
+  };
+
+  const $ = id => document.getElementById(id);
+  const show = id => ['home','quiz','result','match'].forEach(s => $(s).hidden = (s !== id && !(s==='home' && id==='home')));
+  let answers = [], step = 0, incoming = null, myCode = '';
+
+  // --- Venn
+  function setVenn(dist){ // dist: 0 = superposés, 1 = éloignés
+    $('vB').style.transform = 'translateX(' + (-120 + 120 * dist) + 'px)';
+  }
+  setVenn(1);
+
+  // --- Codes
+  const fmt = c => c.slice(0,4) + '-' + c.slice(4);
+  function parseCode(s){
+    const d = (s || '').replace(/\D/g,'');
+    return /^[1-5]{8}$/.test(d) ? d : null;
+  }
+  function scores(code){
+    return DIMS.map((_, i) => {
+      const a = +code[i] , b = +code[i+4];
+      return Math.round(((a + b - 2) / 8) * 100);
+    });
+  }
+
+  // --- Quiz
+  function render(){
+    const q = QUESTIONS[step];
+    $('count').textContent = 'Question ' + (step+1) + ' sur ' + QUESTIONS.length;
+    $('bar').style.width = (step / QUESTIONS.length * 100) + '%';
+    $('statement').textContent = q.t;
+    $('back').style.visibility = step === 0 ? 'hidden' : 'visible';
+    const ul = $('choices'); ul.innerHTML = '';
+    CHOICES.forEach((label, i) => {
+      const li = document.createElement('li');
+      const b = document.createElement('button');
+      b.className = 'choice';
+      b.innerHTML = '<b>' + (i+1) + '</b><span>' + label + '</span>';
+      b.addEventListener('click', () => pick(i+1));
+      li.appendChild(b); ul.appendChild(li);
+    });
+    setVenn(1 - step / QUESTIONS.length * 0.6);
+  }
+  function pick(v){
+    answers[step] = v;
+    if(step < QUESTIONS.length - 1){ step++; render(); }
+    else finish();
+  }
+  function start(){
+    answers = []; step = 0;
+    show('quiz'); render();
+    $('quiz').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // --- Résultat
+  function finish(){
+    // regroupe les réponses par dimension : [d0,d1,d2,d3, d0,d1,d2,d3]
+    const byDim = [[],[],[],[]];
+    QUESTIONS.forEach((q,i) => byDim[q.d].push(answers[i]));
+    myCode = byDim.map(a => a[0]).join('') + byDim.map(a => a[1]).join('');
+    const s = scores(myCode);
+
+    const key = (s[0] >= 50 ? '1' : '0') + (s[1] >= 50 ? '1' : '0');
+    $('title').textContent = TITLES[key][0];
+    $('subtitle').textContent = TITLES[key][1];
+    $('myCode').textContent = fmt(myCode);
+
+    $('dims').innerHTML = DIMS.map((d,i) => dimHTML(d, s[i], null)).join('');
+    setVenn(0.55);
+    $('err').hidden = true;
+    show('result');
+    $('result').scrollIntoView({behavior:'smooth', block:'start'});
+
+    if(incoming){ $('otherCode').value = fmt(incoming); compare(); }
+  }
+
+  function textFor(d, v){ return v < 40 ? d.lowT : v > 60 ? d.highT : d.midT; }
+  function dimHTML(d, me, other){
+    return '<div class="dim"><div class="dim-title">' + d.name + '</div>' +
+      '<div class="dim-head"><span>' + d.low + '</span><span>' + d.high + '</span></div>' +
+      '<div class="track">' +
+        '<span class="pin me" style="left:' + clamp(me) + '%"></span>' +
+        (other !== null ? '<span class="pin other" style="left:' + clamp(other) + '%"></span>' : '') +
+      '</div>' +
+      (other === null ? '<p>' + textFor(d, me) + '</p>' : '') +
+    '</div>';
+  }
+  const clamp = v => Math.min(96, Math.max(4, v));
+
+  // --- Compatibilité
+  function compare(){
+    const code = parseCode($('otherCode').value);
+    const err = $('err');
+    if(!code){ err.textContent = 'Code invalide : il contient 8 chiffres entre 1 et 5 (exemple : 3524-1532).'; err.hidden = false; return; }
+    err.hidden = true;
+    const a = scores(myCode), b = scores(code);
+    let total = 0, wsum = 0;
+    DIMS.forEach((d,i) => { total += (100 - Math.abs(a[i]-b[i])) * d.weight; wsum += d.weight; });
+    const pct = Math.round(total / wsum);
+
+    let t, m;
+    if(pct >= 80){ t='Très bien accordés'; m='Vous avez une vision très proche de la relation. Le vrai test commence maintenant : parlez-en ensemble.'; }
+    else if(pct >= 65){ t='Une belle base'; m='Vous partagez l\'essentiel. Vos différences peuvent devenir une force si vous en parlez tôt.'; }
+    else if(pct >= 50){ t='Des différences à discuter'; m='Vous ne fonctionnez pas tout à fait pareil. Rien d\'insurmontable, mais mieux vaut en parler franchement.'; }
+    else { t='Vous fonctionnez différemment'; m='Vos attentes divergent sur plusieurs points. Ça ne condamne rien, mais cela demande beaucoup de dialogue.'; }
+
+    $('score').textContent = pct + ' %';
+    $('matchTitle').textContent = t;
+    $('matchText').textContent = m;
+    $('matchDims').innerHTML = DIMS.map((d,i) => dimHTML(d, a[i], b[i])).join('');
+    setVenn(1 - pct/100);
+    show('match');
+    $('match').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+
+  // --- Copie
+  function copy(text, btn){
+    const done = () => { const o = btn.textContent; btn.textContent = 'Copié !'; setTimeout(() => btn.textContent = o, 1600); };
+    if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(text).then(done); }
+    else { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
+  }
+
+  // --- Événements
+  $('start').addEventListener('click', start);
+  $('back').addEventListener('click', () => { if(step > 0){ step--; render(); } });
+  $('restart').addEventListener('click', start);
+  $('restart2').addEventListener('click', start);
+  $('backResult').addEventListener('click', () => { setVenn(0.55); show('result'); $('result').scrollIntoView({behavior:'smooth'}); });
+  $('compare').addEventListener('click', compare);
+  $('otherCode').addEventListener('keydown', e => { if(e.key === 'Enter') compare(); });
+  $('copyCode').addEventListener('click', e => copy(fmt(myCode), e.target));
+  $('copyLink').addEventListener('click', e => {
+    const url = location.origin + location.pathname + '#avec=' + myCode;
+    copy(url, e.target);
+  });
+
+  // --- Lien reçu (#avec=12345678)
+  const m = location.hash.match(/avec=(\d+)/);
+  if(m && parseCode(m[1])){ incoming = parseCode(m[1]); $('banner').hidden = false; }
+})();
+</script>
+</body>
+</html>
